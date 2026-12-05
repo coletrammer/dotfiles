@@ -29,8 +29,13 @@
           DeviceScale=${builtins.toString config.plymouth.dpi};
         '';
       };
-      initrd.systemd.enable = true;
-      kernelParams = [ "quiet" ];
+      kernel.sysctl."kernel.printk" = "3 4 1 3";
+      kernelParams = [
+        "quiet"
+        "loglevel=3"
+        "rd.systemd.show_status=auto"
+        "rd.udev.log_level=3"
+      ];
     };
 
     impermenence.initrdSystemd = true;

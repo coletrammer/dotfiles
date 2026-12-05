@@ -9,6 +9,7 @@
   config = lib.mkIf config.apps.firefox.enable {
     programs.firefox = {
       enable = true;
+      configPath = "${config.xdg.configHome}/mozilla/firefox";
     };
 
     home.sessionVariables = {
@@ -18,10 +19,10 @@
     home.persistence."/persist" = {
       directories = [
         {
-          directory = ".mozilla/extensions";
+          directory = ".config/mozilla/extensions";
         }
         {
-          directory = ".mozilla/firefox";
+          directory = ".config/mozilla/firefox";
         }
       ];
     };

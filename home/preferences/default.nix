@@ -172,6 +172,7 @@
 
     # Cursor
     home.pointerCursor = lib.mkIf config.preferences.enableDesktopTheme {
+      enable = true;
       package = config.preferences.cursor.package;
       name = config.preferences.cursor.name;
       size = config.preferences.cursor.size;

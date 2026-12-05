@@ -18,7 +18,7 @@
 
         src = inputs.live-split-druid;
 
-        cargoHash = "sha256-L3k0mEOYBM6LxmeoUydAAILTstfVaypLY3pjmpnkKKA=";
+        cargoHash = "sha256-Veb61MtyJNH0fKodphHwfkXRjIW7vIzOJBPH9CfEIak=";
 
         nativeBuildInputs = with pkgs; [
           pkg-config
@@ -45,6 +45,15 @@
         owner = "colet";
         group = "users";
       };
+
+      environment.systemPackages = with pkgs; [
+        bubblewrap
+      ];
+
+      services.udev.packages = with pkgs; [
+        game-devices-udev-rules
+      ];
+      hardware.uinput.enable = true;
 
       programs.gamemode.enable = true;
     };

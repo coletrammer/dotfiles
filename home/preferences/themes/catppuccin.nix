@@ -255,29 +255,32 @@
       '';
 
       # Hyprland
-      wayland.windowManager.hyprland.settings = lib.mkIf default {
-        decoration = {
-          shadow.color = rgbaColor variantColors.crust 99;
-        };
-        general = {
-          "col.active_border" = rgbColor variantColors.mantle;
-          "col.inactive_border" = rgbColor variantColors.crust;
-        };
-        group = {
-          "col.border_active" = rgbColor variantColors.mantle;
-          "col.border_locked_active" = rgbColor variantColors.mantle;
-          "col.border_inactive" = rgbColor variantColors.crust;
-          "col.border_locked_inactive" = rgbColor variantColors.crust;
-          groupbar = {
-            text_color = rgbColor variantColors.text;
-            "col.active" = rgbColor variantColors.mantle;
-            "col.locked_active" = rgbColor variantColors.mantle;
-            "col.inactive" = rgbColor variantColors.base;
-            "col.locked_inactive" = rgbColor variantColors.base;
-          };
-        };
-        misc.background_color = rgbColor variantColors.crust;
-      };
+      wayland.windowManager.hyprland.extraConfig = lib.mkIf desktop ''
+        hl.config({
+          general = {
+            ["col.active_border"] = "${rgbColor variantColors.${accent}}",
+            ["col.inactive_border"] = "${rgbColor variantColors.surface0}",
+          },
+          decoration = {
+            shadow = {
+              color = "${rgbaColor variantColors.crust "ee"}",
+            },
+          },
+          group = {
+            ["col.border_active"] = "${rgbColor variantColors.${accent}}",
+            ["col.border_inactive"] = "${rgbColor variantColors.surface0}",
+            ["col.border_locked_active"] = "${rgbColor variantColors.peach}",
+            ["col.border_locked_inactive"] = "${rgbColor variantColors.surface1}",
+            groupbar = {
+              text_color = "${rgbColor variantColors.text}",
+              ["col.active"] = "${rgbColor variantColors.${accent}}",
+              ["col.inactive"] = "${rgbColor variantColors.surface0}",
+              ["col.locked_active"] = "${rgbColor variantColors.peach}",
+              ["col.locked_inactive"] = "${rgbColor variantColors.surface1}",
+            },
+          },
+        })
+      '';
 
       # Cursor
       preferences.cursor = {
@@ -303,6 +306,9 @@
             accent = accent;
           };
         };
+        gtk4 = {
+          theme = null;
+        };
       };
       xdg.configFile."gtk-4.0/assets" = lib.mkIf desktop {
         source = "${config.gtk.theme.package}/share/themes/${config.gtk.theme.name}/gtk-4.0/assets";
@@ -324,7 +330,7 @@
           })
           libsForQt5.qtstyleplugin-kvantum
           libsForQt5.qt5ct
-          libsForQt5.qt5.qtwayland
+          qt5.qtwayland
           qt6Packages.qtstyleplugin-kvantum
           qt6Packages.qt6ct
           qt6.qtwayland

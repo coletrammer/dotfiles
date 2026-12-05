@@ -25,12 +25,14 @@
     extraGroups = [
       "wheel"
       "docker"
+      "flatpak"
     ];
   };
 
   programs.zsh.enable = true;
   steam.enable = true;
   docker.enable = true;
+  flatpak.enable = true;
   docs.enable = true;
 
   home-manager = {

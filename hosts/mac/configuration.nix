@@ -26,11 +26,13 @@
     extraGroups = [
       "wheel"
       "docker"
+      "flatpak"
     ];
   };
 
   programs.zsh.enable = true;
   # steam.enable = true;
+  flatpak.enable = true;
   docker.enable = true;
   docs.enable = true;
 

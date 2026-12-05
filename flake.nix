@@ -17,6 +17,10 @@
       url = "github:vic/import-tree";
     };
 
+    nix-flatpak = {
+      url = "github:gmodena/nix-flatpak/?ref=latest";
+    };
+
     nix-darwin = {
       url = "github:nix-darwin/nix-darwin/master";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -199,8 +203,8 @@
         darwin/flake-module.nix
         hosts/flake-module.nix
         home/configurations/flake-module.nix
-      ]
-      ++ (inputs.import-tree ./modules).imports;
+        (inputs.import-tree ./modules)
+      ];
 
       perSystem =
         { config, pkgs, ... }:
@@ -223,7 +227,6 @@
           devShells.default = pkgs.mkShell {
             packages = [
               config.treefmt.build.wrapper
-              pkgs.nodePackages_latest.npm
               pkgs.nodejs
             ]
             ++ builtins.attrValues config.treefmt.build.programs;

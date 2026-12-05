@@ -11,7 +11,11 @@
 
   config = lib.mkIf config.apps.steam.enable {
     home.packages = with pkgs; [
-      steam-run
+      (pkgs.steam.override {
+        extraLibraries = pkgs: [
+          pkgs.libxt
+        ];
+      }).run
       mangohud
       protonup-ng
       (pkgs.writeShellScriptBin "evereste-install.sh" ''
@@ -21,11 +25,15 @@
       '')
       everest-mons
       lunar-client
+      prismlauncher
+      waywall
     ];
 
     home.sessionVariables = {
       STEAM_EXTRA_COMPAT_TOOLS_PATHS = "${config.home.homeDirectory}/.steam/root/compatibilitytools.d";
     };
+
+    xdg.configFile."waywall".source = ./waywall;
 
     home.persistence."/persist" = {
       directories = [
@@ -37,6 +45,12 @@
         }
         {
           directory = ".factorio";
+        }
+        {
+          directory = ".local/share/PrismLauncher";
+        }
+        {
+          directory = ".local/share/HotlineMiami";
         }
         {
           directory = ".lunarclient";

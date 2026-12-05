@@ -12,12 +12,19 @@
   };
 
   config = lib.mkIf config.warp.enable {
-    environment.systemPackages = with pkgs; [ cloudflare-warp ];
-
-    systemd = {
-      packages = [ pkgs.cloudflare-warp ];
-      targets.multi-user.wants = [ "warp-svc.service" ];
+    services.cloudflare-warp = {
+      enable = true;
+      openFirewall = true;
     };
+
+    # Workaround for Nixpkgs #560833 ("Could not update firewall rules" in 2026.7+)
+    systemd.services.cloudflare-warp.path = with pkgs; [
+      iptables
+      nftables
+      iproute2
+      kmod
+      bash
+    ];
 
     environment.persistence."/persist/system" = {
       hideMounts = true;

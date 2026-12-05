@@ -52,14 +52,20 @@
       programs.fzf = {
         enable = true;
         defaultCommand = "${fd} --hidden --strip-cwd-prefix --exclude .git";
-        changeDirWidgetCommand = "${fd} --type=d --hidden --strip-cwd-prefix --exclude .git";
-        changeDirWidgetOptions = [ "--preview '${config.preferences.previewer} {}'" ];
-        fileWidgetCommand = "${fd} --hidden --strip-cwd-prefix --exclude .git";
-        fileWidgetOptions = [ "--preview '${config.preferences.previewer} {}'" ];
-        historyWidgetOptions = [
-          "--preview '${config.preferences.pager} -lsh <<<\\\${2..} || echo -n \\\${2..}'"
-          "--preview-window wrap"
-        ];
+        changeDirWidget = {
+          command = "${fd} --type=d --hidden --strip-cwd-prefix --exclude .git";
+          options = [ "--preview '${config.preferences.previewer} {}'" ];
+        };
+        fileWidget = {
+          command = "${fd} --hidden --strip-cwd-prefix --exclude .git";
+          options = [ "--preview '${config.preferences.previewer} {}'" ];
+        };
+        historyWidget = {
+          options = [
+            "--preview '${config.preferences.pager} -lsh <<<\\\${2..} || echo -n \\\${2..}'"
+            "--preview-window wrap"
+          ];
+        };
       };
 
       programs.bash.initExtra = lib.mkOrder 1 fzf-custom;

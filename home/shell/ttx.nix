@@ -31,6 +31,7 @@
       programs.zsh.initContent = lib.mkIf config.shell.ttx.autostart (lib.mkOrder 5 (autostart "zsh"));
       programs.ttx = {
         enable = true;
+        package = inputs.ttx.packages.${pkgs.stdenv.hostPlatform.system}.default;
         settings = {
           main = (builtins.fromJSON <| builtins.readFile ./ttx-main.json) // {
             shell = {
